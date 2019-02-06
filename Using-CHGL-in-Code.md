@@ -32,8 +32,11 @@ var graph = new AdjListHyperGraph(pmap, distribution);
 **Inserting into Hypergraph**
 
 ```chpl
-// Add edge from vertex with a property vp to an edge with a property ep
-graph.addInclusion(vp, ep);
-// Add edge from vertex with index vIx to an edge with index eIx
-graph.addInclusion(vIx, eIx);
+// Obtain index from property map (optional)
+const vp : VertexProperty;
+const ep : EdgeProperty;
+const vIdx = pmap.getVertexProperty(vp);
+const eIdx = pmap.getEdgeProperty(ep);
+// Add edge from vertex to edge
+graph.addInclusion(vIdx, eIdx);
 ```
