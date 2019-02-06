@@ -40,3 +40,16 @@ const eIdx = pmap.getEdgeProperty(ep);
 // Add edge from vertex to edge
 graph.addInclusion(vIdx, eIdx);
 ```
+
+**Iterating Over Hypergraph**
+
+```chpl
+// Parallel + Distributed Iteration over vertices
+forall v in graph.getVertices() {
+   // Serial Iteration over edges that v is incident in
+   for e in graph.incidence(v) {
+      // Print degree of edge
+      writeln(e, " has degree ", graph.degree(e));
+   }
+}
+```
